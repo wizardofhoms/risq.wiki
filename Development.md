@@ -23,10 +23,10 @@ The codebase is structured according to bashly conventions and usage.
   shell code, and for generating the final script.
 - `Makefile` is used to adjust for a few things that bashly doesn't handle, and to bundle the 
   process into one command/workflow.
-- `risks` is the final generated CLI script.
+- `risq` is the final generated CLI script.
 - `src/` contains all the code needed by bashly to generate our CLI script.
 
-In [src/](https://github.com/wizardofhoms/risks/tree/master/src), the code is structured as the following:
+In [src/](https://github.com/wizardofhoms/risq/tree/master/src), the code is structured as the following:
 - `<command_files>...` - All files corresponding to CLI commands. Note that they are named 
   after their CLI command position (eg. `risq pass` command code is contained in `pass_command.sh`)
 - `lib/` - Contains the code used by CLI commands in `src/`, split into files depending on their role. 
@@ -39,7 +39,7 @@ Additionally (still in `src/`), some files have a special role:
   and some hidden commands.
 - `header.sh` contains the shebang header to be included at the top of our final CLI script (here, a `zsh` shebang)
 - `initialize.sh` contains shell code that is to be executed before any command is actually run. In this script,
-  we initialize global variables (sometimes parsing them from the `risks` configuration file), and perform other
+  we initialize global variables (sometimes parsing them from the `risq` configuration file), and perform other
   pre-run checks that are not handled by the rest of our code.
 
 ### Additional notes on the code

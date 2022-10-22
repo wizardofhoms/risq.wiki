@@ -1,8 +1,6 @@
 
 ## Notes
 
-You don't need to install the `pass` tool itself in the AppVM, since it is already installed in the vault.
-
 For the following instructions you need:
 - An AppVM with network access, from which to download `risq` and its dependencies.
 - A client AppVM (or a DisposableVM Template), in which to install client tools
@@ -27,7 +25,7 @@ In the client AppVM, go into the repository, and install the client program. Not
 the Makefile is made to work with Fedora VMs, it seems that it also works as is in Debian ones.
 ```
 cd ~/QubesIncoming/<networked_appvm>/qubes-pass
-BINDIR=/usr/local sudo make install-client
+sudo make install-client BINDIR=/usr/local/bin 
 ```
 
 Finally, to create a reference to our vault VM, use the following command:
@@ -42,7 +40,7 @@ If you want to perform this, however, you need to declare that link your clientV
 ```
 sudo ln -sf $/usr/local/bin/qvm-pass /usr/libexec/qubes-pass/pass
 ```
-### VaultVM
+### VaultVM Template
 Now we install the relevant policies in the vault VM **TemplateVM**.
 First `qvm-copy` the git repository in the vault TemplateVM, then:
 ```
